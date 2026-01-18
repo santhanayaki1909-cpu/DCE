@@ -1,0 +1,199 @@
+@import '../styles/variables.css';
+
+.stat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-primary);
+  transition: all var(--transition-base);
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-2xl);
+}
+
+.stat-card-blue::before {
+  background: var(--gradient-info);
+}
+
+.stat-card-green::before {
+  background: var(--gradient-success);
+}
+
+.stat-card-orange::before {
+  background: var(--gradient-warning);
+}
+
+.stat-card-red::before {
+  background: var(--gradient-danger);
+}
+
+.stat-card-purple::before {
+  background: var(--gradient-primary);
+}
+
+.stat-card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+  position: relative;
+  z-index: 1;
+}
+
+.stat-card-info {
+  flex: 1;
+}
+
+.stat-card-title {
+  font-size: 14px;
+  color: var(--text-tertiary);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.stat-card-value {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.2;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-card-blue .stat-card-value {
+  background: var(--gradient-info);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-card-green .stat-card-value {
+  background: var(--gradient-success);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-card-orange .stat-card-value {
+  background: var(--gradient-warning);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-card-red .stat-card-value {
+  background: var(--gradient-danger);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-card-purple .stat-card-value {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-card-subtitle {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  margin-top: var(--spacing-xs);
+}
+
+.stat-card-icon {
+  font-size: 56px;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-xl);
+  flex-shrink: 0;
+  opacity: 0.3;
+  transition: all var(--transition-base);
+}
+
+.stat-card:hover .stat-card-icon {
+  opacity: 0.5;
+  transform: scale(1.1);
+}
+
+.stat-card-accent {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  opacity: 0.05;
+  transform: translate(30%, 30%);
+  transition: all var(--transition-base);
+}
+
+.stat-card:hover .stat-card-accent {
+  opacity: 0.1;
+  transform: translate(25%, 25%) scale(1.2);
+}
+
+.stat-card-accent-blue {
+  background: radial-gradient(circle, var(--accent-info) 0%, transparent 70%);
+}
+
+.stat-card-accent-green {
+  background: radial-gradient(circle, var(--accent-success) 0%, transparent 70%);
+}
+
+.stat-card-accent-orange {
+  background: radial-gradient(circle, var(--accent-warning) 0%, transparent 70%);
+}
+
+.stat-card-accent-red {
+  background: radial-gradient(circle, var(--accent-danger) 0%, transparent 70%);
+}
+
+.stat-card-accent-purple {
+  background: radial-gradient(circle, var(--accent-primary) 0%, transparent 70%);
+}
+
+@media (max-width: 768px) {
+  .stat-card {
+    padding: var(--spacing-lg);
+  }
+
+  .stat-card-value {
+    font-size: 28px;
+  }
+
+  .stat-card-icon {
+    font-size: 40px;
+    width: 60px;
+    height: 60px;
+  }
+}

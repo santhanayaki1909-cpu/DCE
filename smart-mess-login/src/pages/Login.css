@@ -1,0 +1,73 @@
+/* Full background */
+.auth-bg {
+  height: 100vh;
+  width: 100%;
+  background: url("https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg")
+    center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Glass Card */
+.auth-card {
+  width: 420px;
+  padding: 25px 30px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  text-align: center;
+}
+
+
+.auth-title {
+  margin-top: 5px;
+  margin-bottom: 3px;
+  color: #0039b3;
+  font-size: 32px;
+ 
+}
+
+.sub-text {
+  color: #0039b3;
+   margin-bottom: 10px;
+}
+
+input, select {
+  width: 100%;
+  padding: 11px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+  text-align: left;
+}
+
+.success {
+  color: green;
+  margin-top: 8px;
+}
+
+.btn {
+  width: 100%;
+  padding: 11px;
+  margin-top: 15px;
+  border-radius: 8px;
+  border: none;
+  background: #0057ff;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn:disabled {
+  background: gray;
+  cursor: not-allowed;
+}
