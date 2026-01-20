@@ -112,67 +112,73 @@ const Home = () => {
         </div>
 
         {/* Today's Menu Section */}
-        <div className="menu-section">
-          <h3 className="section-title">🍽️ Today's Menu</h3>
-          <div className="menu-cards-grid">
-            <div className="menu-card menu-breakfast">
-              <div className="menu-card-header">
-                <span className="menu-icon">🌅</span>
+        <div className="menu-section enhanced">
+          <h3 className="section-title enhanced">🍽️ Today's Menu</h3>
+          <div className="menu-cards-grid enhanced">
+            <div className="menu-card menu-breakfast enhanced">
+              <div className="menu-card-header enhanced">
+                <div className="menu-icon-wrapper breakfast">
+                  <span className="menu-icon">🌅</span>
+                </div>
                 <h4>Breakfast</h4>
               </div>
-              <div className="menu-items">
+              <div className="menu-items enhanced">
                 {todayMenu.breakfast.items.map((item, index) => (
-                  <div key={index} className="menu-item">
+                  <div key={index} className="menu-item enhanced">
                     <span className="item-icon">•</span>
                     <span>{item}</span>
                   </div>
                 ))}
               </div>
-              <div className="menu-quantity">
+              <div className="menu-quantity enhanced">
                 <span className="quantity-label">Estimated Quantity:</span>
                 <span className="quantity-value">{todayMenu.breakfast.quantity} kg</span>
               </div>
             </div>
 
-            <div className="menu-card menu-lunch">
-              <div className="menu-card-header">
-                <span className="menu-icon">☀️</span>
+            <div className="menu-card menu-lunch enhanced">
+              <div className="menu-card-header enhanced">
+                <div className="menu-icon-wrapper lunch">
+                  <span className="menu-icon">☀️</span>
+                </div>
                 <h4>Lunch</h4>
               </div>
-              <div className="menu-items">
+              <div className="menu-items enhanced">
                 {todayMenu.lunch.items.map((item, index) => (
-                  <div key={index} className="menu-item">
+                  <div key={index} className="menu-item enhanced">
                     <span className="item-icon">•</span>
                     <span>{item}</span>
                   </div>
                 ))}
               </div>
-              <div className="menu-quantity">
+              <div className="menu-quantity enhanced">
                 <span className="quantity-label">Estimated Quantity:</span>
                 <span className="quantity-value">{todayMenu.lunch.quantity} kg</span>
               </div>
             </div>
 
-            <div className="menu-card menu-dinner">
-              <div className="menu-card-header">
-                <span className="menu-icon">🌙</span>
+            <div className="menu-card menu-dinner enhanced">
+              <div className="menu-card-header enhanced">
+                <div className="menu-icon-wrapper dinner">
+                  <span className="menu-icon">🌙</span>
+                </div>
                 <h4>Dinner</h4>
               </div>
-              <div className="menu-items">
+              <div className="menu-items enhanced">
                 {todayMenu.dinner.items.map((item, index) => (
-                  <div key={index} className="menu-item">
+                  <div key={index} className="menu-item enhanced">
                     <span className="item-icon">•</span>
                     <span>{item}</span>
                   </div>
                 ))}
               </div>
-              <div className="menu-quantity highlight-quality">
+              <div className="menu-quantity enhanced highlight">
                 <span className="quantity-label">Estimated Quantity:</span>
                 <span className="quantity-value">{todayMenu.dinner.quantity} kg</span>
               </div>
             </div>
           </div>
-          <div className="total-food-planned">
+          <div className="total-food-planned enhanced">
             <span className="total-label">✅ Total Food Planned Today:</span>
             <span className="total-value">{totalFoodPlanned} kg</span>
           </div>
@@ -214,63 +220,67 @@ const Home = () => {
         </div>
 
         {/* Consumption vs Wastage Section */}
-        <div className="consumption-wastage-section">
-          <h3 className="section-title">📊 Today's Consumption vs Wastage</h3>
-          <div className="consumption-wastage-grid">
-            <div className="consumption-card">
-              <div className="card-header-success">
-                <span className="card-icon">✅</span>
+        <div className="consumption-wastage-section enhanced">
+          <h3 className="section-title enhanced">📊 Today's Consumption vs Wastage</h3>
+          <div className="consumption-wastage-grid enhanced">
+            <div className="consumption-card enhanced">
+              <div className="card-header-success enhanced">
+                <div className="card-icon-wrapper success">
+                  <span className="card-icon">✅</span>
+                </div>
                 <h4>Today's Consumption</h4>
               </div>
-              <div className="consumption-stats">
-                <div className="stat-row">
+              <div className="consumption-stats enhanced">
+                <div className="stat-row enhanced">
                   <span className="stat-label">Breakfast:</span>
                   <span className="stat-value consumed">{todayConsumption.breakfast.consumed} kg</span>
                 </div>
-                <div className="stat-row">
+                <div className="stat-row enhanced">
                   <span className="stat-label">Lunch:</span>
                   <span className="stat-value consumed">{todayConsumption.lunch.consumed} kg</span>
                 </div>
-                <div className="stat-row">
+                <div className="stat-row enhanced">
                   <span className="stat-label">Dinner:</span>
                   <span className="stat-value consumed">{todayConsumption.dinner.consumed} kg</span>
                 </div>
-                <div className="stat-divider"></div>
-                <div className="stat-row highlight">
+                <div className="stat-divider enhanced"></div>
+                <div className="stat-row enhanced highlight">
                   <span className="stat-label">Total Cooked:</span>
                   <span className="stat-value">{totalCooked} kg</span>
                 </div>
-                <div className="stat-row highlight">
+                <div className="stat-row enhanced highlight">
                   <span className="stat-label">Total Consumed:</span>
                   <span className="stat-value consumed">{totalConsumed} kg</span>
                 </div>
               </div>
             </div>
 
-            <div className="wastage-card">
-              <div className="card-header-danger">
-                <span className="card-icon">❌</span>
+            <div className="wastage-card enhanced">
+              <div className="card-header-danger enhanced">
+                <div className="card-icon-wrapper danger">
+                  <span className="card-icon">❌</span>
+                </div>
                 <h4>Today's Wastage</h4>
               </div>
-              <div className="wastage-stats">
-                <div className="stat-row">
+              <div className="wastage-stats enhanced">
+                <div className="stat-row enhanced">
                   <span className="stat-label">Breakfast:</span>
                   <span className="stat-value wasted">{todayConsumption.breakfast.wasted} kg</span>
                 </div>
-                <div className="stat-row">
+                <div className="stat-row enhanced">
                   <span className="stat-label">Lunch:</span>
                   <span className="stat-value wasted">{todayConsumption.lunch.wasted} kg</span>
                 </div>
-                <div className="stat-row">
+                <div className="stat-row enhanced">
                   <span className="stat-label">Dinner:</span>
                   <span className="stat-value wasted">{todayConsumption.dinner.wasted} kg</span>
                 </div>
-                <div className="stat-divider"></div>
-                <div className="stat-row highlight">
+                <div className="stat-divider enhanced"></div>
+                <div className="stat-row enhanced highlight">
                   <span className="stat-label">Total Waste:</span>
                   <span className="stat-value wasted">{totalWaste} kg</span>
                 </div>
-                <div className="stat-row highlight">
+                <div className="stat-row enhanced highlight">
                   <span className="stat-label">Economic Loss:</span>
                   <span className="stat-value wasted">₹{economicLoss.toLocaleString()}</span>
                 </div>
@@ -280,53 +290,123 @@ const Home = () => {
         </div>
 
         {/* Bottom Tables Section */}
-        <div className="tables-section">
-          <div className="table-card">
-            <h3 className="table-title">⚠️ Low Stock Table</h3>
-            <div className="table-container">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>Item Name</th>
-                    <th>Current Quantity</th>
-                    <th>Threshold</th>
-                    <th>Unit</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {lowStockItems.map(item => (
-                    <tr key={item.id}>
-                      <td className="item-name">{item.item}</td>
-                      <td className="quantity low">{item.quantity.toLocaleString()}</td>
-                      <td className="threshold">{item.threshold.toLocaleString()}</td>
-                      <td>{item.unit}</td>
-                      <td>
-                        <span className="status-badge low">Low</span>
-                      </td>
-                      <td>
-                        <div className="action-buttons">
-                          <button 
-                            className={`action-btn restored ${itemStatuses[item.id]?.restored ? 'disabled' : ''}`}
-                            onClick={() => handleRestore(item.id)}
-                            disabled={itemStatuses[item.id]?.restored}
-                          >
-                            {itemStatuses[item.id]?.restored ? '✅ Restored' : '🟡 Restored'}
-                          </button>
-                          <button 
-                            className={`action-btn acknowledged ${itemStatuses[item.id]?.acknowledged ? 'disabled' : ''}`}
-                            onClick={() => handleAcknowledge(item.id)}
-                            disabled={itemStatuses[item.id]?.acknowledged}
-                          >
-                            {itemStatuses[item.id]?.acknowledged ? '✅ Acknowledged' : '🟢 Acknowledged'}
-                          </button>
-                        </div>
-                      </td>
+        <div className="tables-section enhanced">
+          <div className="table-card enhanced">
+            <h3 className="table-title enhanced">⚠️ Low Stock Table</h3>
+            
+            {/* Desktop Table View */}
+            <div className="desktop-view">
+              <div className="table-container enhanced">
+                <table className="data-table enhanced">
+                  <thead>
+                    <tr>
+                      <th>Item Name</th>
+                      <th>Current Quantity</th>
+                      <th>Threshold</th>
+                      <th>Unit</th>
+                      <th>Status</th>
+                      <th>Action</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {lowStockItems.map(item => (
+                      <tr key={item.id}>
+                        <td className="item-name">{item.item}</td>
+                        <td className="quantity low">{item.quantity.toLocaleString()}</td>
+                        <td className="threshold">{item.threshold.toLocaleString()}</td>
+                        <td>{item.unit}</td>
+                        <td>
+                          <span className="status-badge low">Low</span>
+                        </td>
+                        <td>
+                          <div className="action-buttons">
+                            <button 
+                              className={`action-btn restored ${itemStatuses[item.id]?.restored ? 'disabled' : ''}`}
+                              onClick={() => handleRestore(item.id)}
+                              disabled={itemStatuses[item.id]?.restored}
+                            >
+                              {itemStatuses[item.id]?.restored ? '✅ Restored' : '🟡 Restored'}
+                            </button>
+                            <button 
+                              className={`action-btn acknowledged ${itemStatuses[item.id]?.acknowledged ? 'disabled' : ''}`}
+                              onClick={() => handleAcknowledge(item.id)}
+                              disabled={itemStatuses[item.id]?.acknowledged}
+                            >
+                              {itemStatuses[item.id]?.acknowledged ? '✅ Acknowledged' : '🟢 Acknowledged'}
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+            {/* Mobile Card View */}
+            <div className="mobile-view">
+              <div className="low-stock-cards-grid">
+                {lowStockItems.map(item => (
+                  <div key={item.id} className="low-stock-card">
+                    <div className="stock-card-header">
+                      <div className="item-info">
+                        <h4 className="item-name">{item.item}</h4>
+                        <span className="status-badge low">Low Stock</span>
+                      </div>
+                      <div className="quantity-badge">
+                        <span className="quantity-value">{item.quantity.toLocaleString()}</span>
+                        <span className="unit-label">{item.unit}</span>
+                      </div>
+                    </div>
+                    <div className="stock-card-body">
+                      <div className="stock-metric">
+                        <span className="metric-label">Current Quantity:</span>
+                        <span className="metric-value low">{item.quantity.toLocaleString()} {item.unit}</span>
+                      </div>
+                      <div className="stock-metric">
+                        <span className="metric-label">Threshold:</span>
+                        <span className="metric-value">{item.threshold.toLocaleString()} {item.unit}</span>
+                      </div>
+                      <div className="stock-metric">
+                        <span className="metric-label">Last Updated:</span>
+                        <span className="metric-value">{item.lastUpdated}</span>
+                      </div>
+                    </div>
+                    <div className="stock-card-footer">
+                      <div className="urgency-indicator">
+                        <div className="urgency-bar">
+                          <div 
+                            className="urgency-fill" 
+                            style={{
+                              width: `${((item.threshold - item.quantity) / item.threshold * 100).toFixed(0)}%`,
+                              backgroundColor: ((item.threshold - item.quantity) / item.threshold) > 0.5 ? '#dc2626' : '#f59e0b'
+                            }}
+                          ></div>
+                        </div>
+                        <span className="urgency-text">
+                          {((item.threshold - item.quantity) / item.threshold * 100).toFixed(0)}% Below Threshold
+                        </span>
+                      </div>
+                      <div className="action-buttons">
+                        <button 
+                          className={`action-btn restored ${itemStatuses[item.id]?.restored ? 'disabled' : ''}`}
+                          onClick={() => handleRestore(item.id)}
+                          disabled={itemStatuses[item.id]?.restored}
+                        >
+                          {itemStatuses[item.id]?.restored ? '✅ Restored' : '🟡 Restored'}
+                        </button>
+                        <button 
+                          className={`action-btn acknowledged ${itemStatuses[item.id]?.acknowledged ? 'disabled' : ''}`}
+                          onClick={() => handleAcknowledge(item.id)}
+                          disabled={itemStatuses[item.id]?.acknowledged}
+                        >
+                          {itemStatuses[item.id]?.acknowledged ? '✅ Acknowledged' : '🟢 Acknowledged'}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

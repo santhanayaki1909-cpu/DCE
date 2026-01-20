@@ -153,13 +153,34 @@
 /* ================= DARK THEME SUPPORT ================= */
 
 [data-theme="dark"] .header-unified-card {
-  background: linear-gradient(135deg, #1e293b, #0f172a);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  background: linear-gradient(135deg, #4c1d95 0%, #581c87 100%);
+  box-shadow: 0 15px 40px rgba(76, 29, 149, 0.6);
 }
 
 [data-theme="dark"] .header-user-avatar {
   background: #0f172a;
   color: #93c5fd;
+}
+
+[data-theme="dark"] .icon-btn {
+  background: rgba(255,255,255,0.12);
+}
+
+[data-theme="dark"] .icon-btn:hover {
+  background: rgba(255,255,255,0.22);
+}
+
+[data-theme="dark"] .header-user-pill {
+  background: rgba(255,255,255,0.15);
+}
+
+[data-theme="dark"] .header-logo {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.15);
+}
+
+[data-theme="dark"] .header-logo:hover {
+  background: rgba(255,255,255,0.12);
 }
 
 /* ================= MOBILE ================= */

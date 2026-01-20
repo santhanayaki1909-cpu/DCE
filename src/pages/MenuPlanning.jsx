@@ -132,85 +132,180 @@ const MenuPlanning = () => {
           <p>Click on any meal cell to edit. Separate items with commas.</p>
         </div>
 
-        <div className="table-container">
-          <table className="menu-table">
-            <thead>
-              <tr>
-                <th>Day</th>
-                <th>Breakfast 🌅</th>
-                <th>Lunch ☀️</th>
-                <th>Dinner 🌙</th>
-              </tr>
-            </thead>
-            <tbody>
-              {daysOfWeek.map(day => (
-                <tr key={day}>
-                  <td className="day-cell">{day}</td>
-                  {meals.map(meal => (
-                    <td key={meal} className="meal-cell">
-                      {editingCell?.day === day && editingCell?.meal === meal ? (
-                        <div className="editing-cell">
-                          <input
-                            type="text"
-                            value={editValue}
-                            onChange={(e) => setEditValue(e.target.value)}
-                            onBlur={handleCellSave}
-                            onKeyDown={handleKeyPress}
-                            autoFocus
-                            className="edit-input"
-                            placeholder="Enter items separated by commas"
-                          />
-                          <div className="edit-actions">
-                            <button className="save-btn-small" onClick={handleCellSave}>
-                              ✓ Save
-                            </button>
-                            <button className="cancel-btn-small" onClick={handleCellCancel}>
-                              ✕ Cancel
+        {/* Desktop Table View */}
+        <div className="desktop-view">
+          <div className="table-container">
+            <table className="menu-table">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Breakfast 🌅</th>
+                  <th>Lunch ☀️</th>
+                  <th>Dinner 🌙</th>
+                </tr>
+              </thead>
+              <tbody>
+                {daysOfWeek.map(day => (
+                  <tr key={day}>
+                    <td className="day-cell">{day}</td>
+                    {meals.map(meal => (
+                      <td key={meal} className="meal-cell">
+                        {editingCell?.day === day && editingCell?.meal === meal ? (
+                          <div className="editing-cell">
+                            <input
+                              type="text"
+                              value={editValue}
+                              onChange={(e) => setEditValue(e.target.value)}
+                              onBlur={handleCellSave}
+                              onKeyDown={handleKeyPress}
+                              autoFocus
+                              className="edit-input"
+                              placeholder="Enter items separated by commas"
+                            />
+                            <div className="edit-actions">
+                              <button className="save-btn-small" onClick={handleCellSave}>
+                                ✓ Save
+                              </button>
+                              <button className="cancel-btn-small" onClick={handleCellCancel}>
+                                ✕ Cancel
+                              </button>
+                            </div>
+                          </div>
+                        ) : (
+                          <div
+                            className="meal-content"
+                            onClick={() => handleCellClick(day, meal)}
+                          >
+                            <div className="meal-items">
+                              {menuData[day][meal].length > 0 ? (
+                                menuData[day][meal].map((item, index) => (
+                                  <div key={index} className="meal-item">
+                                    <span>{item}</span>
+                                    <button
+                                      className="remove-item-btn"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        removeItem(day, meal, index);
+                                      }}
+                                    >
+                                      ×
+                                    </button>
+                                  </div>
+                                ))
+                              ) : (
+                                <span className="empty-meal">Click to add items</span>
+                              )}
+                            </div>
+                            <button
+                              className="add-item-btn"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                addItem(day, meal);
+                              }}
+                            >
+                              + Add Item
                             </button>
                           </div>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Mobile Card View */}
+        <div className="mobile-view">
+          <div className="menu-cards-grid">
+            {daysOfWeek.map(day => (
+              <div key={day} className="day-card">
+                <div className="day-card-header">
+                  <h3 className="day-title">{day}</h3>
+                  <div className="day-icon-wrapper">
+                    <span className="day-icon">📅</span>
+                  </div>
+                </div>
+                <div className="day-meals">
+                  {meals.map(meal => (
+                    <div key={meal} className="meal-card">
+                      <div className="meal-card-header">
+                        <div className="meal-icon-wrapper">
+                          {meal === 'Breakfast' && <span className="meal-icon">🌅</span>}
+                          {meal === 'Lunch' && <span className="meal-icon">☀️</span>}
+                          {meal === 'Dinner' && <span className="meal-icon">🌙</span>}
                         </div>
-                      ) : (
-                        <div
-                          className="meal-content"
-                          onClick={() => handleCellClick(day, meal)}
-                        >
-                          <div className="meal-items">
+                        <h4 className="meal-title">{meal}</h4>
+                      </div>
+                      <div className="meal-card-content">
+                        {editingCell?.day === day && editingCell?.meal === meal ? (
+                          <div className="editing-cell-mobile">
+                            <input
+                              type="text"
+                              value={editValue}
+                              onChange={(e) => setEditValue(e.target.value)}
+                              onBlur={handleCellSave}
+                              onKeyDown={handleKeyPress}
+                              autoFocus
+                              className="edit-input-mobile"
+                              placeholder="Enter items separated by commas"
+                            />
+                            <div className="edit-actions-mobile">
+                              <button className="save-btn-small" onClick={handleCellSave}>
+                                ✓ Save
+                              </button>
+                              <button className="cancel-btn-small" onClick={handleCellCancel}>
+                                ✕ Cancel
+                              </button>
+                            </div>
+                          </div>
+                        ) : (
+                          <div
+                            className="meal-items-mobile"
+                            onClick={() => handleCellClick(day, meal)}
+                          >
                             {menuData[day][meal].length > 0 ? (
-                              menuData[day][meal].map((item, index) => (
-                                <div key={index} className="meal-item">
-                                  <span>{item}</span>
-                                  <button
-                                    className="remove-item-btn"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      removeItem(day, meal, index);
-                                    }}
-                                  >
-                                    ×
-                                  </button>
-                                </div>
-                              ))
+                              <div className="meal-list">
+                                {menuData[day][meal].map((item, index) => (
+                                  <div key={index} className="meal-item-mobile">
+                                    <span className="item-text">{item}</span>
+                                    <button
+                                      className="remove-item-btn-mobile"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        removeItem(day, meal, index);
+                                      }}
+                                    >
+                                      ×
+                                    </button>
+                                  </div>
+                                ))}
+                              </div>
                             ) : (
-                              <span className="empty-meal">Click to add items</span>
+                              <div className="empty-meal-mobile">
+                                <span className="empty-icon">➕</span>
+                                <span>Click to add items</span>
+                              </div>
                             )}
                           </div>
-                          <button
-                            className="add-item-btn"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              addItem(day, meal);
-                            }}
-                          >
-                            + Add Item
-                          </button>
-                        </div>
-                      )}
-                    </td>
+                        )}
+                        <button
+                          className="add-item-btn-mobile"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            addItem(day, meal);
+                          }}
+                        >
+                          + Add Item
+                        </button>
+                      </div>
+                    </div>
                   ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="menu-actions">

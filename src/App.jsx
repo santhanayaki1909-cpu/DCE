@@ -11,16 +11,14 @@ import "./App.css";
 
 // ================= Protected Route =================
 const ProtectedRoute = ({ children }) => {
-  // Temporarily bypass login for testing
-  // const user = localStorage.getItem("user");
-  // if (!user) return <Navigate to="/" replace />;
+  const user = localStorage.getItem("user");
+  if (!user) return <Navigate to="/login" replace />;
   return children;
 };
 
 // ================= Layout =================
 const Layout = ({ children }) => {
-  // const userData = JSON.parse(localStorage.getItem("user"));
-  const userData = { name: "Test User", role: "Admin" }; // Temporary for testing
+  const userData = JSON.parse(localStorage.getItem("user")) || { name: "Test User", role: "Admin" };
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
@@ -59,8 +57,12 @@ const Layout = ({ children }) => {
 
 // ================= App =================
 function App() {
-  // const isLoggedIn = !!localStorage.getItem("user");
-  const isLoggedIn = true; // Temporary for testing
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  const handleLogin = () => {
+    setIsAuthenticated(true);
+    localStorage.setItem("user", JSON.stringify({ name: "Admin User", role: "Administrator" }));
+  };
 
   return (
     <Router>
@@ -68,30 +70,42 @@ function App() {
 
         <Route
           path="/"
-          element={isLoggedIn ? <Navigate to="/home" replace /> : <Login />}
+          element={isAuthenticated ? <Navigate to="/home" replace /> : <Login />}
         />
 
+        <Route path="/login" element={<Login onLogin={handleLogin} />} />
+
         <Route path="/home" element={
-          <ProtectedRoute><Layout><Home /></Layout></ProtectedRoute>
+          <ProtectedRoute>
+            <Layout><Home /></Layout>
+          </ProtectedRoute>
         } />
 
         <Route path="/inventory" element={
-          <ProtectedRoute><Layout><Inventory /></Layout></ProtectedRoute>
+          <ProtectedRoute>
+            <Layout><Inventory /></Layout>
+          </ProtectedRoute>
         } />
 
         <Route path="/menu-planning" element={
-          <ProtectedRoute><Layout><MenuPlanning /></Layout></ProtectedRoute>
+          <ProtectedRoute>
+            <Layout><MenuPlanning /></Layout>
+          </ProtectedRoute>
         } />
 
         <Route path="/alerts" element={
-          <ProtectedRoute><Layout><Alerts /></Layout></ProtectedRoute>
+          <ProtectedRoute>
+            <Layout><Alerts /></Layout>
+          </ProtectedRoute>
         } />
 
         <Route path="/reports" element={
-          <ProtectedRoute><Layout><Reports /></Layout></ProtectedRoute>
+          <ProtectedRoute>
+            <Layout><Reports /></Layout>
+          </ProtectedRoute>
         } />
 
-        <Route path="*" element={<Navigate to={isLoggedIn ? "/home" : "/"} replace />} />
+        <Route path="*" element={<Navigate to={isAuthenticated ? "/home" : "/login"} replace />} />
 
       </Routes>
     </Router>

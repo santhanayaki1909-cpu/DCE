@@ -46,7 +46,7 @@ const Login = () => {
       }
       navigate('/home');
     } else {
-      alert('Invalid email or password. Try: admin@dce.edu / admin123');
+      alert('Invalid email or password');
     }
   };
 
@@ -64,141 +64,158 @@ const Login = () => {
     };
 
     localStorage.setItem('user', JSON.stringify(userData));
-    alert('Account created successfully! (Admin only)');
+    alert('Account created successfully! ');
     navigate('/home');
   };
 
   return (
-    <div className="login-container">
+    <div className="login-page">
       <div className="login-card">
+        {/* Logo Section */}
         <div className="logo-section">
-          <div className="college-logo">DCE</div>
-          <h1 className="college-name">Dhanalakshmi College of Engineering</h1>
-          <h2 className="system-title">Smart Mess Management Portal</h2>
+          <div className="logo-wrapper">
+            <div className="logo-glow"></div>
+            <img src="./logo.png" alt="DCE Logo" className="login-logo" />
+          </div>
         </div>
 
-        {!showSignUp ? (
-          <form className="login-form" onSubmit={handleLogin}>
-            <div className="form-group">
-              <label htmlFor="email">Email</label>
-              <input
-                type="email"
-                id="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
-                required
-              />
-            </div>
+        {/* Title Section */}
+        <div className="title-section">
+          <h1 className="college-name">Dhanalakshmi College of Engineering</h1>
+          <p className="system-subtitle">Smart Mess Management Portal</p>
+        </div>
 
-            <div className="form-group">
-              <label htmlFor="password">Password</label>
-              <div className="password-input-wrapper">
+        {/* Form Section */}
+        <div className="form-section">
+          {!showSignUp ? (
+            <form className="login-form" onSubmit={handleLogin}>
+              <div className="form-group">
+                <label htmlFor="email">Email</label>
                 <input
-                  type={showPassword ? 'text' : 'password'}
-                  id="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
+                  type="email"
+                  id="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
                   required
+                  className="form-input"
                 />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="password">Password</label>
+                <div className="password-input-wrapper">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    id="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter your password"
+                    required
+                    className="form-input"
+                  />
+                  <button
+                    type="button"
+                    className="password-toggle"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? '👁️' : '👁️‍🗨️'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="form-options">
+                <label className="checkbox-label">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                  />
+                  <span>Remember me</span>
+                </label>
+                <a href="#" className="forgot-password">Forgot password?</a>
+              </div>
+
+              <button type="submit" className="login-button">Login</button>
+
+              <div className="signup-section">
+                <p>Don't have an account?</p>
                 <button
                   type="button"
-                  className="eye-icon"
-                  onClick={() => setShowPassword(!showPassword)}
+                  className="signup-button"
+                  onClick={() => setShowSignUp(true)}
                 >
-                  {showPassword ? '👁️' : '👁️‍🗨️'}
+                  Sign up (Admin only)
                 </button>
               </div>
-            </div>
-
-            <div className="form-options">
-              <label className="checkbox-label">
+            </form>
+          ) : (
+            <form className="login-form" onSubmit={handleSignUp}>
+              <div className="form-group">
+                <label htmlFor="signup-name">Name</label>
                 <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
+                  type="text"
+                  id="signup-name"
+                  value={signUpData.name}
+                  onChange={(e) => setSignUpData({ ...signUpData, name: e.target.value })}
+                  placeholder="Enter your name"
+                  required
+                  className="form-input"
                 />
-                <span>Remember me</span>
-              </label>
-              <a href="#" className="forgot-password">Forgot password?</a>
-            </div>
+              </div>
 
-            <button type="submit" className="login-button">Login</button>
+              <div className="form-group">
+                <label htmlFor="signup-email">Email</label>
+                <input
+                  type="email"
+                  id="signup-email"
+                  value={signUpData.email}
+                  onChange={(e) => setSignUpData({ ...signUpData, email: e.target.value })}
+                  placeholder="Enter your email"
+                  required
+                  className="form-input"
+                />
+              </div>
 
-            <div className="signup-section">
-              <p>Don't have an account?</p>
+              <div className="form-group">
+                <label htmlFor="signup-password">Password</label>
+                <input
+                  type="password"
+                  id="signup-password"
+                  value={signUpData.password}
+                  onChange={(e) => setSignUpData({ ...signUpData, password: e.target.value })}
+                  placeholder="Enter your password"
+                  required
+                  className="form-input"
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="signup-role">Role</label>
+                <select
+                  id="signup-role"
+                  value={signUpData.role}
+                  onChange={(e) => setSignUpData({ ...signUpData, role: e.target.value })}
+                  className="form-select"
+                >
+                  {roles.map(role => (
+                    <option key={role} value={role}>{role}</option>
+                  ))}
+                </select>
+              </div>
+
+              <button type="submit" className="login-button">Sign Up</button>
+
               <button
                 type="button"
-                className="signup-button"
-                onClick={() => setShowSignUp(true)}
+                className="back-to-login"
+                onClick={() => setShowSignUp(false)}
               >
-                Sign up (Admin only)
+                Back to Login
               </button>
-            </div>
-          </form>
-        ) : (
-          <form className="login-form" onSubmit={handleSignUp}>
-            <div className="form-group">
-              <label htmlFor="signup-name">Name</label>
-              <input
-                type="text"
-                id="signup-name"
-                value={signUpData.name}
-                onChange={(e) => setSignUpData({ ...signUpData, name: e.target.value })}
-                placeholder="Enter your name"
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="signup-email">Email</label>
-              <input
-                type="email"
-                id="signup-email"
-                value={signUpData.email}
-                onChange={(e) => setSignUpData({ ...signUpData, email: e.target.value })}
-                placeholder="Enter your email"
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="signup-password">Password</label>
-              <input
-                type="password"
-                id="signup-password"
-                value={signUpData.password}
-                onChange={(e) => setSignUpData({ ...signUpData, password: e.target.value })}
-                placeholder="Enter your password"
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="signup-role">Role</label>
-              <select
-                id="signup-role"
-                value={signUpData.role}
-                onChange={(e) => setSignUpData({ ...signUpData, role: e.target.value })}
-              >
-                {roles.map(role => (
-                  <option key={role} value={role}>{role}</option>
-                ))}
-              </select>
-            </div>
-
-            <button type="submit" className="login-button">Sign Up</button>
-
-            <button
-              type="button"
-              className="back-to-login"
-              onClick={() => setShowSignUp(false)}
-            >
-              Back to Login
-            </button>
-          </form>
-        )}
+            </form>
+          )}
+        </div>
       </div>
     </div>
   );

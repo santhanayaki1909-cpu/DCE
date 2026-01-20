@@ -1,566 +1,634 @@
-import { useState, useEffect } from "react";
-import {
-  LineChart, Line, BarChart, Bar, PieChart, Pie, Cell,
-  XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer
-} from "recharts";
-import "./Reports.css";
+import React, { useState, useEffect } from "react";
+import Header from '../components/Header';
+import './Reports.css';
 
-// ===== PROFESSIONAL ANALYTICS DATA =====
+import {
+  LineChart,
+  Line,
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from "recharts";
+
+import {
+  TrendingUp,
+  TrendingDown,
+  Minus,
+  Download,
+  Sun,
+  Moon,
+  AlertTriangle,
+  CheckCircle,
+  DollarSign,
+  Package,
+  Activity,
+  Target,
+} from "lucide-react";
+
+
+// Mock Data
 const dailyData = [
-  { date: "2024-01-15", stockUsage: 120, expense: 6500, consumption: 320, wastage: 15, efficiency: 92 },
-  { date: "2024-01-16", stockUsage: 135, expense: 7200, consumption: 350, wastage: 18, efficiency: 88 },
-  { date: "2024-01-17", stockUsage: 128, expense: 6800, consumption: 330, wastage: 12, efficiency: 95 },
-  { date: "2024-01-18", stockUsage: 142, expense: 7500, consumption: 380, wastage: 22, efficiency: 85 },
-  { date: "2024-01-19", stockUsage: 138, expense: 7100, consumption: 360, wastage: 16, efficiency: 90 },
-  { date: "2024-01-20", stockUsage: 145, expense: 7800, consumption: 390, wastage: 20, efficiency: 87 },
-  { date: "2024-01-21", stockUsage: 152, expense: 8200, consumption: 410, wastage: 25, efficiency: 83 }
+  { date: "Mon", stockUsage: 450, expense: 12000, consumption: 420, wastage: 30, efficiency: 93 },
+  { date: "Tue", stockUsage: 480, expense: 13500, consumption: 450, wastage: 30, efficiency: 94 },
+  { date: "Wed", stockUsage: 520, expense: 14200, consumption: 485, wastage: 35, efficiency: 93 },
+  { date: "Thu", stockUsage: 490, expense: 13800, consumption: 460, wastage: 30, efficiency: 94 },
+  { date: "Fri", stockUsage: 550, expense: 15500, consumption: 510, wastage: 40, efficiency: 93 },
+  { date: "Sat", stockUsage: 620, expense: 17800, consumption: 580, wastage: 40, efficiency: 94 },
+  { date: "Sun", stockUsage: 580, expense: 16500, consumption: 545, wastage: 35, efficiency: 94 },
 ];
 
 const weeklyData = [
-  { date: "Week 1", stockUsage: 850, expense: 45000, consumption: 2200, wastage: 95, efficiency: 89 },
-  { date: "Week 2", stockUsage: 920, expense: 48500, consumption: 2350, wastage: 88, efficiency: 91 },
-  { date: "Week 3", stockUsage: 880, expense: 46200, consumption: 2280, wastage: 102, efficiency: 87 },
-  { date: "Week 4", stockUsage: 950, expense: 49800, consumption: 2420, wastage: 78, efficiency: 93 }
+  { date: "Week 1", stockUsage: 3200, expense: 89000, consumption: 3000, wastage: 200, efficiency: 94 },
+  { date: "Week 2", stockUsage: 3350, expense: 92500, consumption: 3150, wastage: 200, efficiency: 94 },
+  { date: "Week 3", stockUsage: 3180, expense: 88200, consumption: 2980, wastage: 200, efficiency: 94 },
+  { date: "Week 4", stockUsage: 3420, expense: 95800, consumption: 3200, wastage: 220, efficiency: 94 },
 ];
 
 const monthlyData = [
-  { date: "Jan", stockUsage: 3200, expense: 165000, consumption: 8200, wastage: 320, efficiency: 88 },
-  { date: "Feb", stockUsage: 3450, expense: 178000, consumption: 8500, wastage: 285, efficiency: 92 },
-  { date: "Mar", stockUsage: 3380, expense: 172000, consumption: 8350, wastage: 298, efficiency: 90 },
-  { date: "Apr", stockUsage: 3620, expense: 185000, consumption: 8700, wastage: 265, efficiency: 95 },
-  { date: "May", stockUsage: 3580, expense: 182000, consumption: 8620, wastage: 275, efficiency: 93 },
-  { date: "Jun", stockUsage: 3750, expense: 192000, consumption: 8850, wastage: 252, efficiency: 96 }
+  { date: "Jan", stockUsage: 13500, expense: 375000, consumption: 12700, wastage: 800, efficiency: 94 },
+  { date: "Feb", stockUsage: 12800, expense: 355000, consumption: 12100, wastage: 700, efficiency: 95 },
+  { date: "Mar", stockUsage: 14200, expense: 392000, consumption: 13350, wastage: 850, efficiency: 94 },
+  { date: "Apr", stockUsage: 13900, expense: 385000, consumption: 13100, wastage: 800, efficiency: 94 },
+  { date: "May", stockUsage: 14500, expense: 402000, consumption: 13650, wastage: 850, efficiency: 94 },
+  { date: "Jun", stockUsage: 15200, expense: 421000, consumption: 14300, wastage: 900, efficiency: 94 },
 ];
 
-// Menu efficiency data for pie chart
-const menuEfficiencyData = [
-  { name: "Breakfast", value: 92, fill: "#10b981" },
-  { name: "Lunch", value: 88, fill: "#3b82f6" },
-  { name: "Dinner", value: 85, fill: "#f59e0b" }
+const detailedStockData = [
+  { date: "2026-01-20", itemName: "Tomatoes", usedQty: 45, wastedQty: 5, costImpact: 850 },
+  { date: "2026-01-20", itemName: "Chicken Breast", usedQty: 30, wastedQty: 2, costImpact: 1200 },
+  { date: "2026-01-20", itemName: "Rice", usedQty: 80, wastedQty: 3, costImpact: 420 },
+  { date: "2026-01-19", itemName: "Onions", usedQty: 40, wastedQty: 4, costImpact: 320 },
+  { date: "2026-01-19", itemName: "Potatoes", usedQty: 55, wastedQty: 5, costImpact: 275 },
+  { date: "2026-01-19", itemName: "Cooking Oil", usedQty: 25, wastedQty: 1, costImpact: 450 },
+  { date: "2026-01-18", itemName: "Lettuce", usedQty: 35, wastedQty: 6, costImpact: 540 },
+  { date: "2026-01-18", itemName: "Cheese", usedQty: 20, wastedQty: 2, costImpact: 800 },
+  { date: "2026-01-18", itemName: "Beef", usedQty: 28, wastedQty: 3, costImpact: 1650 },
+  { date: "2026-01-17", itemName: "Milk", usedQty: 50, wastedQty: 4, costImpact: 320 },
 ];
 
-// Consumption vs Wastage data (calculated from current range)
-const getConsumptionWastageData = (data) => {
-  if (data.length === 0) return [];
-  const latest = data[data.length - 1];
-  return [
-    { meal: "Breakfast", consumed: Math.round(latest.consumption * 0.35), wasted: Math.round(latest.wastage * 0.4) },
-    { meal: "Lunch", consumed: Math.round(latest.consumption * 0.45), wasted: Math.round(latest.wastage * 0.4) },
-    { meal: "Dinner", consumed: Math.round(latest.consumption * 0.2), wasted: Math.round(latest.wastage * 0.2) }
-  ];
-};
-
-// AI Insights data with visual metrics
-const aiInsights = [
-  {
-    type: "warning",
-    title: "High Lunch Wastage",
-    description: "Lunch wastage is high on Mondays - consider reducing portion sizes by 8%",
-    metric: 15,
-    trend: "up",
-    icon: "⚠️",
-    color: "#ef4444",
-    recommendation: "Reduce portions by 8%",
-    impact: "Save ₹2,400/week"
-  },
-  {
-    type: "trend",
-    title: "Rice Usage Increasing",
-    description: "Rice usage is increasing week by week - monitor inventory levels closely",
-    metric: 12,
-    trend: "up",
-    icon: "📈",
-    color: "#f59e0b",
-    recommendation: "Monitor inventory",
-    impact: "15% cost increase"
-  },
-  {
-    type: "suggestion",
-    title: "Dinner Optimization",
-    description: "Reduce dinner production by 8% to minimize waste and optimize costs",
-    metric: 8,
-    trend: "down",
-    icon: "💡",
-    color: "#10b981",
-    recommendation: "Reduce production",
-    impact: "Save ₹3,200/week"
-  },
-  {
-    type: "success",
-    title: "Breakfast Excellence",
-    description: "Breakfast efficiency is excellent at 92% - maintain current process",
-    metric: 92,
-    trend: "stable",
-    icon: "✅",
-    color: "#10b981",
-    recommendation: "Maintain process",
-    impact: "Optimal performance"
-  },
-  {
-    type: "target",
-    title: "Bulk Purchasing",
-    description: "Consider bulk purchasing for vegetables to reduce costs by 15%",
-    metric: 15,
-    trend: "down",
-    icon: "🎯",
-    color: "#3b82f6",
-    recommendation: "Bulk purchase",
-    impact: "Save ₹8,500/month"
-  },
-  {
-    type: "analysis",
-    title: "Overall Improvement",
-    description: "Overall menu efficiency improved by 3% compared to last month",
-    metric: 3,
-    trend: "up",
-    icon: "📊",
-    color: "#8b5cf6",
-    recommendation: "Continue trend",
-    impact: "3% efficiency gain"
-  }
-];
-
-// Detailed report data
-const detailedReportData = [
-  { date: "2024-01-21", item: "Rice", used: 45, wasted: 3, cost: 2250 },
-  { date: "2024-01-21", item: "Dal", used: 25, wasted: 2, cost: 1250 },
-  { date: "2024-01-21", item: "Vegetables", used: 35, wasted: 5, cost: 1750 },
-  { date: "2024-01-21", item: "Oil", used: 8, wasted: 1, cost: 1200 },
-  { date: "2024-01-21", item: "Spices", used: 5, wasted: 0.5, cost: 1750 },
-  { date: "2024-01-20", item: "Rice", used: 42, wasted: 2, cost: 2100 },
-  { date: "2024-01-20", item: "Dal", used: 22, wasted: 3, cost: 1100 },
-  { date: "2024-01-20", item: "Vegetables", used: 38, wasted: 4, cost: 1900 }
-];
+const violetColors = ["#667eea", "#764ba2", "#a855f7", "#9333ea", "#7c3aed"];
 
 const Reports = () => {
-  const [userData, setUserData] = useState({});
-  const [range, setRange] = useState("week");
-  const [chartData, setChartData] = useState(weeklyData);
-  const [isDarkTheme, setIsDarkTheme] = useState(false);
+  const [theme, setTheme] = useState("light");
+  const [selectedRange, setSelectedRange] = useState("day");
+  const [userData, setUserData] = useState(null);
+  const [currentData, setCurrentData] = useState(dailyData);
 
   useEffect(() => {
-    // Get user data from localStorage
-    const storedUser = localStorage.getItem('userData');
+    const storedUser = localStorage.getItem("userData");
     if (storedUser) {
-      setUserData(JSON.parse(storedUser));
+      try {
+        setUserData(JSON.parse(storedUser));
+      } catch (e) {
+        setUserData({ name: "Admin User", role: "Administrator" });
+      }
+    } else {
+      setUserData({ name: "Admin User", role: "Administrator" });
     }
   }, []);
 
-  // Update chart data when range changes
   useEffect(() => {
-    if (range === "day") setChartData(dailyData);
-    if (range === "week") setChartData(weeklyData);
-    if (range === "month") setChartData(monthlyData);
-  }, [range]);
+    switch (selectedRange) {
+      case "day":
+        setCurrentData(dailyData);
+        break;
+      case "week":
+        setCurrentData(weeklyData);
+        break;
+      case "month":
+        setCurrentData(monthlyData);
+        break;
+      default:
+        setCurrentData(dailyData);
+    }
+  }, [selectedRange]);
 
-  // Calculate KPI values based on current chart data
   const calculateKPIs = () => {
-    if (chartData.length === 0) return {
-      totalStockUsage: 0,
-      totalExpense: 0,
-      totalConsumption: 0,
-      totalWastage: 0,
-      menuEfficiency: 0
+    const totalStockUsage = currentData.reduce((sum, item) => sum + item.stockUsage, 0);
+    const totalExpense = currentData.reduce((sum, item) => sum + item.expense, 0);
+    const totalConsumption = currentData.reduce((sum, item) => sum + item.consumption, 0);
+    const totalWastage = currentData.reduce((sum, item) => sum + item.wastage, 0);
+    const avgEfficiency =
+      currentData.reduce((sum, item) => sum + item.efficiency, 0) / currentData.length;
+
+    return {
+      totalStockUsage,
+      totalExpense,
+      totalConsumption,
+      totalWastage,
+      menuEfficiency: avgEfficiency.toFixed(1),
     };
-
-    const totalStockUsage = chartData.reduce((sum, item) => sum + item.stockUsage, 0);
-    const totalExpense = chartData.reduce((sum, item) => sum + item.expense, 0);
-    const totalConsumption = chartData.reduce((sum, item) => sum + item.consumption, 0);
-    const totalWastage = chartData.reduce((sum, item) => sum + item.wastage, 0);
-    const avgEfficiency = Math.round(chartData.reduce((sum, item) => sum + item.efficiency, 0) / chartData.length);
-
-    return { totalStockUsage, totalExpense, totalConsumption, totalWastage, menuEfficiency: avgEfficiency };
   };
 
   const kpis = calculateKPIs();
-  const consumptionWastageData = getConsumptionWastageData(chartData);
 
-  // Get current date and day
-  const getCurrentDateInfo = () => {
-    const now = new Date();
-    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    const formattedDate = now.toLocaleDateString('en-US', options);
-    return formattedDate;
-  };
-
-  const handleDownload = () => {
-    const exportData = {
-      exportedAt: new Date().toISOString(),
-      dateRange: range,
+  const exportData = () => {
+    const exportObject = {
+      exportDate: new Date().toISOString(),
+      selectedRange,
       kpis,
-      chartData,
-      aiInsights,
-      detailedReportData
+      chartData: currentData,
+      aiInsights: [
+        {
+          title: "Wastage Reduction Opportunity",
+          metric: "₹15,240",
+          trend: "up",
+          impact: "₹15,240 potential savings",
+        },
+        {
+          title: "Peak Usage Optimization",
+          metric: "18%",
+          trend: "stable",
+          impact: "Optimize weekend inventory",
+        },
+        {
+          title: "Expense Efficiency",
+          metric: "94%",
+          trend: "up",
+          impact: "Above industry average",
+        },
+        {
+          title: "Stock Turnover Rate",
+          metric: "8.2 days",
+          trend: "down",
+          impact: "Excellent freshness score",
+        },
+      ],
+      detailedStockData,
     };
 
-    // Create and download JSON file
-    const dataStr = JSON.stringify(exportData, null, 2);
-    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
-
-    const exportFileDefaultName = `reports-analytics-${range}-${new Date().toISOString().split('T')[0]}.json`;
-
-    const linkElement = document.createElement('a');
-    linkElement.setAttribute('href', dataUri);
-    linkElement.setAttribute('download', exportFileDefaultName);
-    linkElement.click();
+    const dataStr = JSON.stringify(exportObject, null, 2);
+    const dataBlob = new Blob([dataStr], { type: "application/json" });
+    const url = URL.createObjectURL(dataBlob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `reports-${selectedRange}-${new Date().toISOString().split("T")[0]}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
   };
 
   const toggleTheme = () => {
-    setIsDarkTheme(!isDarkTheme);
-    // You can implement actual theme switching logic here
+    setTheme(theme === "light" ? "dark" : "light");
   };
 
+  const getCurrentDate = () => {
+    return new Date().toLocaleDateString("en-US", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  };
+
+  const getTrendIcon = (trend) => {
+    switch (trend) {
+      case "up":
+        return <TrendingUp className="w-4 h-4 text-green-500" />;
+      case "down":
+        return <TrendingDown className="w-4 h-4 text-red-500" />;
+      default:
+        return <Minus className="w-4 h-4 text-gray-500" />;
+    }
+  };
+
+  const pieData = [
+    { name: "Excellent (>95%)", value: 25 },
+    { name: "Good (90-95%)", value: 45 },
+    { name: "Fair (85-90%)", value: 20 },
+    { name: "Poor (<85%)", value: 10 },
+  ];
+
+  const containerClass = theme === "dark" ? "bg-gray-900 text-white" : "bg-gray-50 text-gray-900";
+  const cardClass = theme === "dark" ? "bg-gray-800 border-gray-700" : "bg-white border-gray-200";
+  const textSecondary = theme === "dark" ? "text-gray-400" : "text-gray-600";
+
   return (
-    <div className={`reports-dashboard ${isDarkTheme ? 'dark-theme' : ''}`}>
-      {/* 🔄 NEW VIOLET GRADIENT HEADER - MATCHING HOME & INVENTORY STYLE */}
-      <div className="reports-header">
-        <div className="header-main">
-          <div className="header-left">
-            <h1 className="page-title">Reports & Analysis</h1>
-            <p className="current-date">{getCurrentDateInfo()}</p>
+    <>
+      <Header 
+        title="Reports & Analysis" 
+        userName={userData?.name} 
+        userRole={userData?.role}
+        onDownload={exportData}
+      />
+
+      <div className="reports-container">
+        {/* Date Filter Section */}
+        <div className="date-filter-section">
+          <div className="filter-buttons">
+            {["day", "week", "month"].map((range) => (
+              <button
+                key={range}
+                onClick={() => setSelectedRange(range)}
+                className={`filter-btn violet-active ${selectedRange === range ? 'active' : ''}`}
+              >
+                {range.charAt(0).toUpperCase() + range.slice(1)}
+              </button>
+            ))}
           </div>
-          <div className="header-right">
-            <button className="header-icon-btn" onClick={toggleTheme} title="Toggle Theme">
-              <span className="icon">🌙</span>
-            </button>
-            <button className="header-icon-btn" onClick={handleDownload} title="Download/Export Data">
-              <span className="icon">📥</span>
-            </button>
-            <div className="user-badge">
-              <span className="user-icon">👤</span>
-              <span className="user-name">Admin User</span>
+        </div>
+        {/* Executive Summary KPIs */}
+        <div className="kpi-grid">
+          <div className="kpi-card">
+            <div className="kpi-header">
+              <Package className="kpi-icon" />
+              <div className="kpi-trend">
+                <TrendingUp className="w-4 h-4" />
+                <span>+12%</span>
+              </div>
+            </div>
+            <div className="kpi-content">
+              <p className="kpi-label">Total Stock Usage</p>
+              <p className="kpi-value">{kpis.totalStockUsage.toLocaleString()}</p>
+              <div className="kpi-sparkline">
+                <div className="sparkline-bar" style={{width: '68%'}}></div>
+              </div>
+            </div>
+          </div>
+
+          <div className="kpi-card">
+            <div className="kpi-header">
+              <DollarSign className="kpi-icon" />
+              <div className="kpi-trend positive">
+                <TrendingUp className="w-4 h-4" />
+                <span>Optimized</span>
+              </div>
+            </div>
+            <div className="kpi-content">
+              <p className="kpi-label">Total Expense</p>
+              <p className="kpi-value">₹{kpis.totalExpense.toLocaleString()}</p>
+              <div className="kpi-sparkline">
+                <div className="sparkline-bar" style={{width: '82%'}}></div>
+              </div>
+            </div>
+          </div>
+
+          <div className="kpi-card">
+            <div className="kpi-header">
+              <Activity className="kpi-icon" />
+              <div className="kpi-trend positive">
+                <TrendingUp className="w-4 h-4" />
+                <span>Healthy</span>
+              </div>
+            </div>
+            <div className="kpi-content">
+              <p className="kpi-label">Total Consumption</p>
+              <p className="kpi-value">{kpis.totalConsumption.toLocaleString()}</p>
+              <div className="kpi-sparkline">
+                <div className="sparkline-bar" style={{width: '75%'}}></div>
+              </div>
+            </div>
+          </div>
+
+          <div className="kpi-card">
+            <div className="kpi-header">
+              <AlertTriangle className="kpi-icon" />
+              <div className="kpi-trend negative">
+                <TrendingDown className="w-4 h-4" />
+                <span>Attention</span>
+              </div>
+            </div>
+            <div className="kpi-content">
+              <p className="kpi-label">Total Wastage</p>
+              <p className="kpi-value">{kpis.totalWastage.toLocaleString()}</p>
+              <div className="kpi-sparkline">
+                <div className="sparkline-bar danger" style={{width: '45%'}}></div>
+              </div>
+            </div>
+          </div>
+
+          <div className="kpi-card">
+            <div className="kpi-header">
+              <Target className="kpi-icon" />
+              <div className="kpi-trend positive">
+                <TrendingUp className="w-4 h-4" />
+                <span>Excellent</span>
+              </div>
+            </div>
+            <div className="kpi-content">
+              <p className="kpi-label">Menu Efficiency</p>
+              <p className="kpi-value">{kpis.menuEfficiency}%</p>
+              <div className="kpi-sparkline">
+                <div className="sparkline-bar success" style={{width: '94%'}}></div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Date Range Selector - Moved below header */}
-        <div className="date-filter-section">
-          <div className="filter-group">
-            <label className="filter-label">Time Period:</label>
-            <select
-              value={range}
-              onChange={(e) => setRange(e.target.value)}
-              className="date-filter-select"
-            >
-              <option value="day">📅 Daily</option>
-              <option value="week">📊 Weekly</option>
-              <option value="month">📈 Monthly</option>
-            </select>
+        {/* AI Insights & Recommendations */}
+        <div className="ai-insights-section premium">
+          <div className="ai-header enhanced">
+            <div className="ai-icon-wrapper enhanced">
+              <Activity className="ai-icon enhanced" />
+              <div className="ai-glow"></div>
+            </div>
+            <div className="ai-title-section">
+              <h2 className="ai-main-title">AI Insights & Recommendations</h2>
+              <p className="ai-subtitle">Intelligent analysis powered by advanced machine learning algorithms</p>
+              <div className="ai-stats">
+                <div className="ai-stat">
+                  <span className="stat-value">94%</span>
+                  <span className="stat-label">Accuracy</span>
+                </div>
+                <div className="ai-stat">
+                  <span className="stat-value">24/7</span>
+                  <span className="stat-label">Monitoring</span>
+                </div>
+                <div className="ai-stat">
+                  <span className="stat-value">15K</span>
+                  <span className="stat-label">Saved</span>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-
-      {/* 2️⃣ KPI SUMMARY CARDS */}
-      <div className="kpi-grid">
-        <div className="kpi-card">
-          <div className="kpi-icon">📦</div>
-          <div className="kpi-content">
-            <div className="kpi-title">Total Stock Usage</div>
-            <div className="kpi-value">{kpis.totalStockUsage.toLocaleString()} kg</div>
-            <div className="kpi-subtitle">This {range}</div>
-          </div>
-        </div>
-
-        <div className="kpi-card">
-          <div className="kpi-icon">💰</div>
-          <div className="kpi-content">
-            <div className="kpi-title">Total Expense</div>
-            <div className="kpi-value">₹{kpis.totalExpense.toLocaleString()}</div>
-            <div className="kpi-subtitle">Operational cost</div>
-          </div>
-        </div>
-
-        <div className="kpi-card">
-          <div className="kpi-icon">🍽️</div>
-          <div className="kpi-content">
-            <div className="kpi-title">Total Consumption</div>
-            <div className="kpi-value">{kpis.totalConsumption.toLocaleString()}</div>
-            <div className="kpi-subtitle">Meals served</div>
-          </div>
-        </div>
-
-        <div className="kpi-card">
-          <div className="kpi-icon">⚠️</div>
-          <div className="kpi-content">
-            <div className="kpi-title">Total Wastage</div>
-            <div className="kpi-value">{kpis.totalWastage} kg</div>
-            <div className="kpi-subtitle">Food wasted</div>
-          </div>
-        </div>
-
-        <div className="kpi-card">
-          <div className="kpi-icon">📊</div>
-          <div className="kpi-content">
-            <div className="kpi-title">Menu Efficiency</div>
-            <div className="kpi-value">{kpis.menuEfficiency}%</div>
-            <div className="kpi-subtitle">Overall performance</div>
-          </div>
-        </div>
-      </div>
-
-      {/* 3️⃣ GRAPH SECTIONS */}
-      <div className="charts-grid">
-        {/* A) Stock Usage Trend - Line Chart */}
-        <div className="chart-card">
-          <div className="chart-header">
-            <h3>📈 Stock Usage Trend</h3>
-            <span className="chart-period">{range.charAt(0).toUpperCase() + range.slice(1)} view</span>
-          </div>
-          <div className="chart-container">
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                <XAxis
-                  dataKey="date"
-                  stroke="#666"
-                  fontSize={12}
-                  tickFormatter={(value) => {
-                    if (range === 'day') return new Date(value).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-                    return value;
-                  }}
-                />
-                <YAxis stroke="#666" fontSize={12} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#fff',
-                    border: '1px solid #ddd',
-                    borderRadius: '8px'
-                  }}
-                  formatter={(value) => [`${value} kg`, 'Stock Usage']}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="stockUsage"
-                  stroke="#3b82f6"
-                  strokeWidth={3}
-                  dot={{ fill: '#3b82f6', strokeWidth: 2, r: 4 }}
-                  activeDot={{ r: 6, stroke: '#3b82f6', strokeWidth: 2 }}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        {/* B) Expense Trend - Bar Chart */}
-        <div className="chart-card">
-          <div className="chart-header">
-            <h3>💰 Expense Trend</h3>
-            <span className="chart-period">Daily expenses</span>
-          </div>
-          <div className="chart-container">
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                <XAxis
-                  dataKey="date"
-                  stroke="#666"
-                  fontSize={12}
-                  tickFormatter={(value) => {
-                    if (range === 'day') return new Date(value).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-                    return value;
-                  }}
-                />
-                <YAxis stroke="#666" fontSize={12} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#fff',
-                    border: '1px solid #ddd',
-                    borderRadius: '8px'
-                  }}
-                  formatter={(value) => [`₹${value.toLocaleString()}`, 'Expense']}
-                />
-                <Bar
-                  dataKey="expense"
-                  fill="#10b981"
-                  radius={[4, 4, 0, 0]}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        {/* C) Consumption vs Wastage - Grouped Bar Chart */}
-        <div className="chart-card">
-          <div className="chart-header">
-            <h3>⚖️ Consumption vs Wastage</h3>
-            <span className="chart-period">By meal type</span>
-          </div>
-          <div className="chart-container">
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={consumptionWastageData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                <XAxis dataKey="meal" stroke="#666" fontSize={12} />
-                <YAxis stroke="#666" fontSize={12} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#fff',
-                    border: '1px solid #ddd',
-                    borderRadius: '8px'
-                  }}
-                />
-                <Legend />
-                <Bar dataKey="consumed" fill="#10b981" name="Consumed" radius={[2, 2, 0, 0]} />
-                <Bar dataKey="wasted" fill="#ef4444" name="Wasted" radius={[2, 2, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        {/* D) Menu Efficiency by Meal - Donut Chart */}
-        <div className="chart-card">
-          <div className="chart-header">
-            <h3>🎯 Menu Efficiency by Meal</h3>
-            <span className="chart-period">Performance metrics</span>
-          </div>
-          <div className="chart-container">
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={menuEfficiencyData}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={60}
-                  outerRadius={100}
-                  paddingAngle={5}
-                  dataKey="value"
-                >
-                  {menuEfficiencyData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.fill} />
-                  ))}
-                </Pie>
-                <Tooltip formatter={(value) => `${value}%`} />
-                <Legend />
-              </PieChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      </div>
-
-      {/* 4️⃣ AI INSIGHTS SECTION */}
-      <div className="insights-section">
-        <div className="section-header">
-          <h2>🤖 AI-Powered Insights & Recommendations</h2>
-          <p>Data-driven recommendations with visual impact analysis</p>
-        </div>
-        <div className="insights-grid">
-          {aiInsights.map((insight, index) => (
-            <div key={index} className={`insight-card ${insight.type}`}>
+          
+          <div className="insights-grid enhanced">
+            <div className="insight-card premium critical">
               <div className="insight-header">
-                <div className="insight-icon" style={{ backgroundColor: `${insight.color}20`, borderColor: insight.color }}>
-                  {insight.icon}
+                <div className="insight-icon-wrapper critical">
+                  <AlertTriangle className="insight-icon" />
+                  <div className="icon-pulse"></div>
                 </div>
                 <div className="insight-meta">
-                  <h4 className="insight-title">{insight.title}</h4>
-                  <div className="insight-trend">
-                    <span className={`trend-indicator ${insight.trend}`}>
-                      {insight.trend === 'up' ? '↗️' : insight.trend === 'down' ? '↘️' : '➡️'}
-                    </span>
-                    <span className="metric-value">{insight.metric}{insight.type === 'success' ? '%' : insight.type === 'analysis' ? '%' : '%'}</span>
-                  </div>
+                  <h3 className="insight-title">Wastage Reduction Opportunity</h3>
+                  <span className="insight-badge critical">Critical Alert</span>
                 </div>
               </div>
-
               <div className="insight-content">
-                <p className="insight-description">{insight.description}</p>
-
-                {/* Visual Progress Bar */}
+                <div className="insight-metric">
+                  <span className="metric-value">₹15,240</span>
+                  <span className="metric-label">Potential Monthly Savings</span>
+                </div>
                 <div className="insight-progress">
                   <div className="progress-bar">
-                    <div
-                      className="progress-fill"
-                      style={{
-                        width: `${Math.min(insight.metric, 100)}%`,
-                        backgroundColor: insight.color
-                      }}
-                    ></div>
+                    <div className="progress-fill critical" style={{width: '68%'}}></div>
                   </div>
-                  <span className="progress-label">
-                    {insight.type === 'warning' ? 'Wastage Level' :
-                     insight.type === 'trend' ? 'Usage Trend' :
-                     insight.type === 'suggestion' ? 'Optimization Potential' :
-                     insight.type === 'success' ? 'Efficiency Rate' :
-                     insight.type === 'target' ? 'Savings Potential' : 'Performance'}
-                  </span>
+                  <span className="progress-text">68% optimization potential available</span>
                 </div>
-
-                {/* Recommendation & Impact */}
                 <div className="insight-actions">
-                  <div className="recommendation">
-                    <span className="action-label">💡 Action:</span>
-                    <span className="action-text">{insight.recommendation}</span>
-                  </div>
-                  <div className="impact">
-                    <span className="impact-label">💰 Impact:</span>
-                    <span className="impact-text">{insight.impact}</span>
-                  </div>
+                  <button className="action-btn violet-primary active">Take Action</button>
+                  <button className="action-btn violet-secondary">View Details</button>
                 </div>
+                <p className="insight-recommendation">
+                  <strong>AI Recommendation:</strong> Implement portion control for high-wastage items like lettuce and tomatoes to reduce monthly waste by up to 40%.
+                </p>
               </div>
             </div>
-          ))}
-        </div>
 
-        {/* Summary Dashboard */}
-        <div className="insights-summary">
-          <div className="summary-card">
-            <h3>📈 Key Performance Indicators</h3>
-            <div className="summary-metrics">
-              <div className="metric-item">
-                <div className="metric-circle" style={{ background: `conic-gradient(#10b981 0% ${aiInsights[3].metric}%, #e5e7eb ${aiInsights[3].metric}% 100%)` }}>
-                  <span className="metric-value">{aiInsights[3].metric}%</span>
+            <div className="insight-card premium optimization">
+              <div className="insight-header">
+                <div className="insight-icon-wrapper optimization">
+                  <Activity className="insight-icon" />
+                  <div className="icon-pulse"></div>
                 </div>
-                <span className="metric-label">Best Efficiency</span>
+                <div className="insight-meta">
+                  <h3 className="insight-title">Peak Usage Optimization</h3>
+                  <span className="insight-badge optimization">Optimization</span>
+                </div>
               </div>
-              <div className="metric-item">
-                <div className="metric-circle" style={{ background: `conic-gradient(#ef4444 0% ${aiInsights[0].metric}%, #e5e7eb ${aiInsights[0].metric}% 100%)` }}>
-                  <span className="metric-value">{aiInsights[0].metric}%</span>
+              <div className="insight-content">
+                <div className="insight-metric">
+                  <span className="metric-value">18%</span>
+                  <span className="metric-label">Weekend Increase</span>
                 </div>
-                <span className="metric-label">Wastage Alert</span>
+                <div className="insight-progress">
+                  <div className="progress-bar">
+                    <div className="progress-fill optimization" style={{width: '82%'}}></div>
+                  </div>
+                  <span className="progress-text">82% efficiency achievable</span>
+                </div>
+                <div className="insight-actions">
+                  <button className="action-btn violet-primary active">Optimize</button>
+                  <button className="action-btn violet-secondary">Schedule</button>
+                </div>
+                <p className="insight-recommendation">
+                  <strong>AI Analysis:</strong> Weekend inventory levels are 18% higher than weekday average. Optimize planning accordingly.
+                </p>
               </div>
-              <div className="metric-item">
-                <div className="metric-circle" style={{ background: `conic-gradient(#3b82f6 0% ${aiInsights[4].metric}%, #e5e7eb ${aiInsights[4].metric}% 100%)` }}>
-                  <span className="metric-value">{aiInsights[4].metric}%</span>
+            </div>
+
+            <div className="insight-card premium success">
+              <div className="insight-header">
+                <div className="insight-icon-wrapper success">
+                  <CheckCircle className="insight-icon" />
+                  <div className="icon-pulse"></div>
                 </div>
-                <span className="metric-label">Savings Potential</span>
+                <div className="insight-meta">
+                  <h3 className="insight-title">Expense Efficiency</h3>
+                  <span className="insight-badge success">Excellent</span>
+                </div>
+              </div>
+              <div className="insight-content">
+                <div className="insight-metric">
+                  <span className="metric-value">94%</span>
+                  <span className="metric-label">Efficiency Rate</span>
+                </div>
+                <div className="insight-progress">
+                  <div className="progress-bar">
+                    <div className="progress-fill success" style={{width: '94%'}}></div>
+                  </div>
+                  <span className="progress-text">Above industry average (91%)</span>
+                </div>
+                <div className="insight-actions">
+                  <button className="action-btn violet-primary active">Maintain</button>
+                  <button className="action-btn violet-secondary">Report</button>
+                </div>
+                <p className="insight-recommendation">
+                  <strong>AI Assessment:</strong> Current expense efficiency is excellent and above industry benchmarks.
+                </p>
+              </div>
+            </div>
+
+            <div className="insight-card premium optimal">
+              <div className="insight-header">
+                <div className="insight-icon-wrapper optimal">
+                  <Target className="insight-icon" />
+                  <div className="icon-pulse"></div>
+                </div>
+                <div className="insight-meta">
+                  <h3 className="insight-title">Stock Turnover Rate</h3>
+                  <span className="insight-badge optimal">Optimal</span>
+                </div>
+              </div>
+              <div className="insight-content">
+                <div className="insight-metric">
+                  <span className="metric-value">8.2</span>
+                  <span className="metric-label">Days Turnover</span>
+                </div>
+                <div className="insight-progress">
+                  <div className="progress-bar">
+                    <div className="progress-fill optimal" style={{width: '88%'}}></div>
+                  </div>
+                  <span className="progress-text">Excellent freshness score maintained</span>
+                </div>
+                <div className="insight-actions">
+                  <button className="action-btn violet-primary active">Track</button>
+                  <button className="action-btn violet-secondary">Settings</button>
+                </div>
+                <p className="insight-recommendation">
+                  <strong>AI Insight:</strong> Turnover rate ensures freshness and minimizes spoilage effectively.
+                </p>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* 5️⃣ DETAILED REPORT TABLES */}
-      <div className="reports-section">
-        <div className="section-header">
-          <h2>📄 Detailed Stock Usage Report</h2>
-          <p>Comprehensive breakdown of {range} consumption and costs</p>
+        {/* Overall Performance Dashboard */}
+        <div className="performance-section">
+          <h2 className="section-title">Overall Performance Insights</h2>
+          <div className="performance-grid">
+            <div className="performance-card">
+              <div className="performance-header">
+                <Target className="performance-icon" />
+                <h3>Best Efficiency</h3>
+              </div>
+              <div className="circular-progress">
+                <div className="progress-ring" style={{
+                  background: `conic-gradient(#667eea 0% ${kpis.menuEfficiency}%, #e5e7eb ${kpis.menuEfficiency}% 100%)`
+                }}>
+                  <div className="progress-inner">
+                    <span className="progress-value">{kpis.menuEfficiency}%</span>
+                  </div>
+                </div>
+              </div>
+              <p className="performance-description">Menu optimization score</p>
+            </div>
+
+            <div className="performance-card">
+              <div className="performance-header">
+                <AlertTriangle className="performance-icon" />
+                <h3>Wastage Alert</h3>
+              </div>
+              <div className="circular-progress">
+                <div className="progress-ring" style={{
+                  background: `conic-gradient(#ef4444 0% ${((kpis.totalWastage / kpis.totalStockUsage) * 100).toFixed(0)}%, #e5e7eb ${((kpis.totalWastage / kpis.totalStockUsage) * 100).toFixed(0)}% 100%)`
+                }}>
+                  <div className="progress-inner">
+                    <span className="progress-value">
+                      {((kpis.totalWastage / kpis.totalStockUsage) * 100).toFixed(1)}%
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <p className="performance-description">Reduce waste target</p>
+            </div>
+
+            <div className="performance-card">
+              <div className="performance-header">
+                <DollarSign className="performance-icon" />
+                <h3>Savings Potential</h3>
+              </div>
+              <div className="circular-progress">
+                <div className="progress-ring" style={{
+                  background: "conic-gradient(#10b981 0% 72%, #e5e7eb 72% 100%)"
+                }}>
+                  <div className="progress-inner">
+                    <span className="progress-value">₹15K</span>
+                  </div>
+                </div>
+              </div>
+              <p className="performance-description">Monthly optimization</p>
+            </div>
+          </div>
         </div>
-        <div className="table-card">
-          <div className="table-container">
-            <table className="detailed-report-table">
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Item Name</th>
-                  <th>Used Quantity</th>
-                  <th>Wasted Quantity</th>
-                  <th>Cost Impact</th>
-                </tr>
-              </thead>
-              <tbody>
-                {detailedReportData.map((row, index) => (
-                  <tr key={index}>
-                    <td>{new Date(row.date).toLocaleDateString()}</td>
-                    <td className="item-name">{row.item}</td>
-                    <td className="quantity-cell">{row.used} kg</td>
-                    <td className="wastage-cell">{row.wasted} kg</td>
-                    <td className="cost-cell">₹{row.cost.toLocaleString()}</td>
+
+        {/* Detailed Stock Usage Report */}
+        <div className="stock-report-section enhanced">
+          <h2 className="section-title">Detailed Stock Usage Report</h2>
+          
+          {/* Desktop Table View */}
+          <div className="desktop-view">
+            <div className="table-container enhanced">
+              <table className="stock-report-table enhanced">
+                <thead>
+                  <tr>
+                    <th className="violet-header">Date</th>
+                    <th className="violet-header">Item Name</th>
+                    <th className="violet-header">Used Quantity</th>
+                    <th className="violet-header">Wasted Quantity</th>
+                    <th className="violet-header">Cost Impact (₹)</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {detailedStockData.map((item, index) => (
+                    <tr key={index} className="violet-row">
+                      <td className="violet-cell date-cell">{item.date}</td>
+                      <td className="violet-cell item-name-cell">{item.itemName}</td>
+                      <td className="violet-cell quantity-cell used">{item.usedQty}</td>
+                      <td className="violet-cell quantity-cell wasted">{item.wastedQty}</td>
+                      <td className="violet-cell cost-cell">₹{item.costImpact.toLocaleString()}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          {/* Mobile Card View */}
+          <div className="mobile-view">
+            <div className="stock-cards-grid">
+              {detailedStockData.map((item, index) => (
+                <div key={index} className="stock-card">
+                  <div className="stock-card-header">
+                    <div className="stock-item-info">
+                      <h4 className="stock-item-name">{item.itemName}</h4>
+                      <span className="stock-date">{item.date}</span>
+                    </div>
+                    <div className="stock-cost-badge">
+                      <span className="cost-value">₹{item.costImpact.toLocaleString()}</span>
+                      <span className="cost-label">Cost Impact</span>
+                    </div>
+                  </div>
+                  <div className="stock-card-body">
+                    <div className="stock-metric">
+                      <div className="metric-icon used">
+                        <Package className="w-4 h-4" />
+                      </div>
+                      <div className="metric-details">
+                        <span className="metric-value">{item.usedQty}</span>
+                        <span className="metric-label">Used Quantity</span>
+                      </div>
+                    </div>
+                    <div className="stock-metric">
+                      <div className="metric-icon wasted">
+                        <AlertTriangle className="w-4 h-4" />
+                      </div>
+                      <div className="metric-details">
+                        <span className="metric-value">{item.wastedQty}</span>
+                        <span className="metric-label">Wasted Quantity</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="stock-card-footer">
+                    <div className="efficiency-indicator">
+                      <div className="efficiency-bar">
+                        <div 
+                          className="efficiency-fill" 
+                          style={{
+                            width: `${((item.usedQty / (item.usedQty + item.wastedQty)) * 100).toFixed(0)}%`,
+                            backgroundColor: ((item.usedQty / (item.usedQty + item.wastedQty)) * 100) > 80 ? '#10b981' : '#f59e0b'
+                          }}
+                        ></div>
+                      </div>
+                      <span className="efficiency-text">
+                        {((item.usedQty / (item.usedQty + item.wastedQty)) * 100).toFixed(1)}% Efficient
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

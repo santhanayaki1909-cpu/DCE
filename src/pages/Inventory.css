@@ -16,12 +16,12 @@
 .inventory-header h2 {
   font-size: 28px;
   font-weight: 800;
-  color: var(--accent-primary);
+  color: #6a5acd;
   margin: 0;
 }
 
 .add-item-btn {
-  background: var(--gradient-primary);
+  background: linear-gradient(180deg, #6a5acd, #6b63d6);
   color: white;
   border: none;
   padding: 12px 24px;
